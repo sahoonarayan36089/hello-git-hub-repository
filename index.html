@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dhana</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    background:
+        radial-gradient(circle at 50% 40%, #45204f, #170d2d 65%, #090817);
+    color: white;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, pink, transparent),
+        radial-gradient(2px 2px at 80% 70%, white, transparent),
+        radial-gradient(2px 2px at 30% 80%, pink, transparent);
+    background-size: 180px 180px;
+    animation: starsMove 15s linear infinite;
+}
+
+@keyframes starsMove {
+    to { transform: translateY(-100px); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.intro {
+    font-size: clamp(18px, 3vw, 26px);
+    color: #ffd8ec;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    animation: fadeIn 2s ease;
+}
+
+.birthday-message {
+    position: relative;
+    z-index: 5;
+    min-height: 75px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(25px) scale(.8);
+    transition: 1s ease;
+}
+
+.birthday-message.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.birthday-message h1 {
+    font-size: clamp(24px, 5vw, 48px);
+    color: #ffb6d9;
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 25px #ff1493,
+        0 0 50px #ff1493;
+    animation: messageGlow 2s infinite alternate;
+}
+
+@keyframes messageGlow {
+    to {
+        text-shadow: 0 0 25px white, 0 0 55px deeppink;
+    }
+}
+
+.cake-area {
+    position: relative;
+    height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: cakeEnter 1.5s ease;
+}
+
+@keyframes cakeEnter {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cake {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.plate {
+    position: absolute;
+    width: 340px;
+    height: 22px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(#fff, #c6a6d5);
+    border-radius: 50%;
+    box-shadow: 0 8px 20px #0008;
+}
+
+.bottom-layer {
+    position: absolute;
+    width: 280px;
+    height: 85px;
+    bottom: 12px;
+    border-radius: 15px 15px 22px 22px;
+    background: linear-gradient(90deg, #a82765, #ff80b5, #d43a82);
+    box-shadow: inset 0 -12px 0 #a51f60;
+}
+
+.middle-layer {
+    position: absolute;
+    width: 240px;
+    height: 65px;
+    bottom: 95px;
+    left: 20px;
+    border-radius: 14px 14px 18px 18px;
+    background: linear-gradient(90deg, #f4a6c9, #fff0f6, #e78dbb);
+}
+
+.icing {
+    position: absolute;
+    width: 240px;
+    height: 18px;
+    left: 20px;
+    bottom: 142px;
+    border-radius: 50%;
+    background: #fff3fa;
+}
+
+.icing::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 30px;
+    top: 4px;
+    left: 0;
+    border-radius: 50%;
+    background: #fff3fa;
+}
+
+.drip {
+    position: absolute;
+    width: 15px;
+    height: 28px;
+    background: #fff3fa;
+    top: 12px;
+    left: 40px;
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+}
+
+.drip.two {
+    left: 100px;
+    height: 20px;
+}
+
+.drip.three {
+    left: 180px;
+    height: 32px;
+}
+
+.candles {
+    position: absolute;
+    bottom: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    z-index: 4;
+}
+
+.candle {
+    position: relative;
+    width: 13px;
+    height: 57px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        135deg,
+        #fff 0 5px,
+        #ff4e9b 5px 10px
+    );
+    box-shadow: 0 0 10px #ffb6d9;
+}
+
+.wick {
+    position: absolute;
+    top: -8px;
+    left: 5px;
+    width: 3px;
+    height: 9px;
+    background: #29202a;
+}
+
+.flame {
+    position: absolute;
+    width: 16px;
+    height: 25px;
+    left: -1px;
+    top: -32px;
+    border-radius: 50% 50% 50% 50%;
+    background: linear-gradient(#fffbd0, #ffcf42, #ff641e);
+    box-shadow: 0 0 12px #ffae00, 0 0 25px #ff7800;
+    transform-origin: bottom center;
+    animation: flicker .15s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(5deg) scale(1.12, .9); }
+}
+
+.flame.off {
+    display: none;
+}
+
+.smoke {
+    display: none;
+    position: absolute;
+    top: -32px;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #c8c5d1;
+    opacity: .6;
+    animation: smokeUp 1.5s ease-out forwards;
+}
+
+.smoke.show {
+    display: block;
+}
+
+@keyframes smokeUp {
+    to {
+        transform: translateY(-45px) scale(2.5);
+        opacity: 0;
+    }
+}
+
+button {
+    margin-top: 40px;
+    padding: 16px 38px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff248b, #ff78b5);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4b9b;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff4b9b;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media(max-width: 450px) {
+    .cake {
+        transform: scale(.85);
+        transform-origin: bottom center;
+    }
+
+    .cake-area {
+        height: 310px;
+    }
+
+    .plate {
+        width: 300px;
+    }
+
+    .intro {
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <div class="intro">
+        A SPECIAL CELEBRATION FOR YOU ❤️
+    </div>
+
+    <div class="birthday-message" id="message">
+        <h1>HAPPY BIRTHDAY<br>MY DHANA (MAMA) ❤️</h1>
+    </div>
+
+    <div class="cake-area">
+
+        <div class="cake">
+
+            <div class="plate"></div>
+
+            <div class="bottom-layer"></div>
+
+            <div class="middle-layer"></div>
+
+            <div class="icing">
+                <div class="drip"></div>
+                <div class="drip two"></div>
+                <div class="drip three"></div>
+            </div>
+
+            <div class="candles">
+
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <button id="blastButton" onclick="celebrate()">
+        🎉 PAPER BLAST 🎉
+    </button>
+
+</div>
+
+<script>
+let celebrated = false;
+
+function celebrate() {
+    if (celebrated) return;
+    celebrated = true;
+
+    // Turn off all candle flames
+    document.querySelectorAll(".flame").forEach(flame => {
+        flame.classList.add("off");
+    });
+
+    // Show smoke
+    document.querySelectorAll(".smoke").forEach(smoke => {
+        smoke.classList.add("show");
+    });
+
+    // Show birthday message
+    setTimeout(() => {
+        document.getElementById("message").classList.add("show");
+    }, 700);
+
+    // Launch paper blast
+    launchConfetti();
+
+    document.getElementById("blastButton").innerHTML =
+        "❤️ HAPPY BIRTHDAY ❤️";
+
+    document.getElementById("blastButton").disabled = true;
+}
+
+function launchConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    const colors = [
+        "#ff4081", "#ffd700", "#00e5ff",
+        "#ffffff", "#b388ff", "#ff8a00"
+    ];
+
+    for (let i = 0; i < 260; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 9 + 4,
+            speed: Math.random() * 5 + 2,
+            rotation: Math.random() * 360,
+            spin: Math.random() * 8 - 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            sway: Math.random() * 3
+        });
+    }
+
+    let frame = 0;
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(piece => {
+            ctx.save();
+            ctx.translate(piece.x, piece.y);
+            ctx.rotate(piece.rotation * Math.PI / 180);
+            ctx.fillStyle = piece.color;
+            ctx.fillRect(
+                -piece.size / 2,
+                -piece.size / 2,
+                piece.size,
+                piece.size * 0.65
+            );
+            ctx.restore();
+
+            piece.y += piece.speed;
+            piece.x += Math.sin(frame * 0.03 + piece.sway) * 2;
+            piece.rotation += piece.spin;
+        });
+
+        frame++;
+
+        if (frame < 300) {
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    animate();
+}
+
+window.addEventListener("resize", () => {
+    const canvas = document.getElementById("confetti");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
